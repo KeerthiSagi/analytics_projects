@@ -1,6 +1,8 @@
 # PROOF: Ask the Complaints Data
 
-<!-- LIVE-LINK: add the Streamlit badge and link here once the app is deployed -->
+[![Open PROOF in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_red.svg)](https://analyticsprojects-ctja25apc55cfduygyhhtt.streamlit.app/)
+
+**Live app:** https://analyticsprojects-ctja25apc55cfduygyhhtt.streamlit.app/
 
 ## What this project is about
 

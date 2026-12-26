@@ -1,6 +1,6 @@
 # Analytics Projects
 
-Five data projects, each using real public data to solve a practical problem. Three have a live dashboard you can open in your browser. SIGNAL is an automated workflow that runs on your own computer, and PROOF is an AI app that answers questions about data.
+Five data projects, each using real public data to solve a practical problem. Four have a live app you can open in your browser. SIGNAL is an automated workflow that runs on your own computer.
 
 | Project | In one line | Live app |
 |---|---|---|
@@ -8,7 +8,7 @@ Five data projects, each using real public data to solve a practical problem. Th
 | [**RETURN**](project5-hospital-readmissions) | Where US hospital patients return more often than expected | [Open](https://analyticsprojects-mxuaohnpmjfs5cc7wkdm9t.streamlit.app/) |
 | [**VERDICT**](project6-ab-test-analyzer) | Whether a mobile game should ship a change it tested | [Open](https://analyticsprojects-kcnwhxdmhqor3gyxtjdtmm.streamlit.app/) |
 | [**SIGNAL**](project7-complaint-alerts) | Emails an alert when complaints about a bank suddenly jump | [Screenshots](project7-complaint-alerts/README.md) |
-| [**PROOF**](project8-ask-complaints) | Answers plain-English questions about bank complaints with AI, and shows how often it is right | [Screenshots](project8-ask-complaints/README.md) |
+| [**PROOF**](project8-ask-complaints) | Answers plain-English questions about bank complaints with AI, and shows how often it is right | [Open](https://analyticsprojects-ctja25apc55cfduygyhhtt.streamlit.app/) |
 
 ## RESOLVE: IT Service Desk SLA Analysis
 
@@ -63,6 +63,10 @@ A test on live data in December 2026 found two real spikes, at Synchrony and Bar
 **Built with:** n8n, PostgreSQL, SQL, REST API, Ollama (local AI), Docker. [More about SIGNAL](project7-complaint-alerts/README.md)
 
 ## PROOF: Ask the Complaints Data
+
+[![Open PROOF in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_red.svg)](https://analyticsprojects-ctja25apc55cfduygyhhtt.streamlit.app/)
+
+**Live app:** https://analyticsprojects-ctja25apc55cfduygyhhtt.streamlit.app/
 
 Type a question such as "Which bank had the most fraud complaints in July?" and AI writes the SQL to answer it from 46,230 real bank complaints. The app always shows the SQL, so anyone can check the answer. For "why" questions, it finds matching complaints and quotes them.
 
