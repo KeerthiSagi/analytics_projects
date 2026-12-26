@@ -1,6 +1,14 @@
 # RESOLVE: IT Service Desk SLA Analysis
 
+![SQL: DuckDB](https://img.shields.io/badge/SQL-DuckDB-FFF000?logo=duckdb&logoColor=black) ![Python: 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) ![tests: 33](https://img.shields.io/badge/tests-33-2EA44F)
+
+[![Open RESOLVE in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_red.svg)](https://analyticsprojects-nlwptkoeynwqdpyh2yxmid.streamlit.app/)
+
+**Live app:** https://analyticsprojects-nlwptkoeynwqdpyh2yxmid.streamlit.app/
+
 A SQL analysis of a real ServiceNow incident log, with a Streamlit dashboard. It looks at ticket volume, resolution time and missed SLAs, and asks why so many tickets miss.
+
+![RESOLVE overview page: 24,644 incidents and 36.6% missed SLA, with weekly trends](docs/overview.png)
 
 ## Main findings
 
@@ -11,6 +19,8 @@ A SQL analysis of a real ServiceNow incident log, with a Streamlit dashboard. It
 3. **About half of the misses were fixed in time.** 4,125 of 8,177 Moderate and Low misses (50%) would pass if the clock stopped at resolution with the same cut-off.
 4. **The March peak is partly a closing backlog.** Very few tickets closed from 10 to 23 March, then 3,114 closed on 24 March.
 5. **Handovers go with misses.** Tickets that were never reassigned missed 22% of the time; tickets reassigned five or more times missed 86%.
+
+![Miss rate by weekdays elapsed: it steps from 0% to about 100% when timed from opened to closed](docs/why-slas-are-missed.png)
 
 **What I would recommend:** confirm how the SLA clock is configured. If it does run to closure, stop it at resolution before spending money on faster support. Then look at tickets waiting for user information, which take 30% of open time.
 
@@ -37,7 +47,25 @@ The analysis is in [`sql/`](sql/) and runs in DuckDB, so there is no database se
 | `sla_clock.sql` | Cross join against candidate cut-offs to test which clock fits |
 | `groups.sql` | CTE baseline and join to compare actual with expected misses |
 
+## How it works
+
+```
+event log (CSV) -> DuckDB tables built by sql/ -> one query per chart -> dashboard
+```
+
+| Path | Purpose |
+|---|---|
+| `app_service_desk.py` | Entry point, navigation and page setup |
+| `sql/` | Build steps (`00` to `04`), chart queries and data checks |
+| `desk/db.py` | Builds the database and runs the SQL files |
+| `views/` | One file per page |
+| `ui/` | Theme and shared components |
+| `data/` | The event log, compressed |
+| `tests/` | Automated tests |
+
 ## Run locally
+
+Python 3.10 or later:
 
 ```bash
 cd project4-service-desk-sla
@@ -45,7 +73,14 @@ pip install -r requirements.txt
 streamlit run app_service_desk.py
 ```
 
-Tests (`pip install -r requirements-dev.txt`, then `pytest`) check the SQL against a hand-worked example and against pandas, and run every page with several filters.
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+The 33 tests check the SQL against a hand-worked example and against pandas, and run every page with several filters.
 
 ## Limits
 
@@ -59,3 +94,9 @@ Tests (`pip install -r requirements-dev.txt`, then `pytest`) check the SQL again
 ## Data
 
 Amaral, C., Fantinato, M., & Peres, S. (2018). *Incident management process enriched event log* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C57S4H. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The copy in `data/` came from a public GitHub mirror, matches the event and incident counts UCI publishes, and was only compressed here.
+
+## Author
+
+**Keerthi Varma Sagi**, Data Analyst: [LinkedIn](https://www.linkedin.com/in/keerthisagi) | [GitHub](https://github.com/KeerthiSagi)
+
+Part of [Analytics Projects](../README.md). See also [RETURN](../project5-hospital-readmissions) (healthcare) and [VERDICT](../project6-ab-test-analyzer) (product and gaming).

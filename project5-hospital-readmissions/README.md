@@ -1,8 +1,14 @@
 # RETURN: Hospital Readmissions Analysis
 
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white) ![Python: 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) ![tests: 22](https://img.shields.io/badge/tests-22-2EA44F)
+
+[![Open RETURN in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_red.svg)](https://analyticsprojects-mxuaohnpmjfs5cc7wkdm9t.streamlit.app/)
+
+**Live app:** https://analyticsprojects-mxuaohnpmjfs5cc7wkdm9t.streamlit.app/
+
 RETURN shows where US hospitals have more patients coming back within 30 days than Medicare expects. It loads public Medicare data into PostgreSQL, models and checks it in SQL, and presents the results in a Streamlit dashboard.
 
-![Overview page](docs/overview.png)
+![RETURN overview page](docs/overview.png)
 
 ## What the data shows
 
@@ -22,6 +28,8 @@ Results are for July 2021 to June 2024, the period behind Medicare's fiscal year
 | Compare states and groups | How do states, ownership types, regions and star ratings differ? |
 | Find a hospital | How does one hospital compare with what is expected for its patients? |
 | Priority list | Which hospital and condition pairs have the largest gaps? Filter and download as CSV. |
+
+![Compare states and groups page](docs/compare.png)
 
 ## How it works
 
@@ -87,3 +95,9 @@ Both files are real, public data from the Centers for Medicare & Medicaid Servic
 - **Small hospitals look closer to average.** Medicare's model pulls results based on few patients toward the average.
 - **Star ratings overlap.** Readmissions are one input to the star rating, so that comparison is not independent evidence.
 - **Differences, not causes.** The analysis shows where gaps are, not why.
+
+## Author
+
+**Keerthi Varma Sagi**, Data Analyst: [LinkedIn](https://www.linkedin.com/in/keerthisagi) | [GitHub](https://github.com/KeerthiSagi)
+
+Part of [Analytics Projects](../README.md). See also [RESOLVE](../project4-service-desk-sla) (IT service desk) and [VERDICT](../project6-ab-test-analyzer) (product and gaming).

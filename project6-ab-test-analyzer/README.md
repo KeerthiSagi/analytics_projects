@@ -1,5 +1,11 @@
 # VERDICT: Game A/B Test Analyzer
 
+![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white) ![Python: 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) ![tests: 32](https://img.shields.io/badge/tests-32-2EA44F)
+
+[![Open VERDICT in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_red.svg)](https://analyticsprojects-kcnwhxdmhqor3gyxtjdtmm.streamlit.app/)
+
+**Live app:** https://analyticsprojects-kcnwhxdmhqor3gyxtjdtmm.streamlit.app/
+
 A Streamlit app that takes a real mobile game experiment from raw data to a clear decision: ship the change or don't.
 
 ## The question
@@ -23,6 +29,8 @@ No estimate shows a gain from moving the gate. How harmful the move would be is 
 
 The decision still holds, because a change should show a gain before it ships. The app recommends finding the cause of the uneven split and repeating the test.
 
+![VERDICT decision page: do not ship, keep the gate at level 30](docs/decision.png)
+
 ## What the app shows
 
 - **Decision:** the recommendation, the evidence behind it and a memo to download
@@ -33,6 +41,16 @@ The decision still holds, because a change should show a gain before it ships. T
 ## Methods
 
 Two-proportion z-tests and confidence intervals, a sample ratio mismatch test, Holm correction for two measures, Bayesian estimates, a stress test for the uneven groups, midpoint decomposition and power analysis. Details and assumptions are in [docs/TECHNICAL_DOCUMENTATION.md](docs/TECHNICAL_DOCUMENTATION.md).
+
+## How it works
+
+| Path | Purpose |
+|---|---|
+| `app_ab_test.py` | Entry point, navigation and page setup |
+| `verdict/` | Data validation, statistics and the decision rule |
+| `views/` | One file per page |
+| `ui/` | Charts, colours and sidebar settings |
+| `tests/` | Automated tests |
 
 ## Dataset
 
@@ -58,3 +76,16 @@ pytest
 ```
 
 The 32 tests cover hand-worked examples, comparisons with statsmodels, a simulation of the sample size formula, the decision rule, data validation and every page of the app.
+
+## Limits
+
+- No purchase data, so the effect on revenue is unknown.
+- The data has rounds played, not levels reached, so who met a gate is inferred.
+- The cause of the uneven split cannot be found from this file.
+- The decision rule was written for this project after the data was public, not registered before the test.
+
+## Author
+
+**Keerthi Varma Sagi**, Data Analyst: [LinkedIn](https://www.linkedin.com/in/keerthisagi) | [GitHub](https://github.com/KeerthiSagi)
+
+Part of [Analytics Projects](../README.md). See also [RESOLVE](../project4-service-desk-sla) (IT service desk) and [RETURN](../project5-hospital-readmissions) (healthcare).
