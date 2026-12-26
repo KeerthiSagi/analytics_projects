@@ -1,0 +1,61 @@
+{
+  "id": "complaintErrors1",
+  "name": "Email me when a run fails",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "e848f1c3-ea09-51bd-b596-1e1d486da4f0",
+      "name": "When a workflow fails",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "complaint-alerts@example.com",
+        "toEmail": "analyst@example.com",
+        "subject": "=Workflow failed: {{ $json.workflow.name }}",
+        "emailFormat": "text",
+        "text": "=The step \"{{ $json.execution?.lastNodeExecuted ?? 'start' }}\" failed.\n\n{{ $json.execution?.error?.message ?? $json.trigger?.error?.message }}\n\nOpen the run: {{ $json.execution?.url }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "7977255f-8724-537d-bebd-3a332c46b355",
+      "name": "Email the error",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        0
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "localMailpit",
+          "name": "Mailpit test inbox"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When a workflow fails": {
+      "main": [
+        [
+          {
+            "node": "Email the error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

@@ -1,12 +1,13 @@
 # Analytics Projects
 
-Three data analytics projects, each using real public data to answer a practical question. Each one has a live dashboard you can open in your browser.
+Four data projects, each using real public data to solve a practical problem. Three have a live dashboard you can open in your browser. The fourth is an automated workflow that runs on your own computer.
 
 | Project | In one line | Live app |
 |---|---|---|
 | [**RESOLVE**](project4-service-desk-sla) | Why an IT help desk misses its deadlines | [Open](https://analyticsprojects-nlwptkoeynwqdpyh2yxmid.streamlit.app/) |
 | [**RETURN**](project5-hospital-readmissions) | Where US hospital patients return more often than expected | [Open](https://analyticsprojects-mxuaohnpmjfs5cc7wkdm9t.streamlit.app/) |
 | [**VERDICT**](project6-ab-test-analyzer) | Whether a mobile game should ship a change it tested | [Open](https://analyticsprojects-kcnwhxdmhqor3gyxtjdtmm.streamlit.app/) |
+| [**SIGNAL**](project7-complaint-alerts) | Emails an alert when complaints about a bank suddenly jump | [Screenshots](project7-complaint-alerts/README.md) |
 
 ## RESOLVE: IT Service Desk SLA Analysis
 
@@ -49,6 +50,16 @@ The answer is **don't ship the change**. Fewer players came back after 7 days wi
 ![VERDICT dashboard](project6-ab-test-analyzer/docs/decision.png)
 
 **Built with:** Python, SciPy, A/B testing, Bayesian statistics, Streamlit, Plotly. [More about VERDICT](project6-ab-test-analyzer/README.md)
+
+## SIGNAL: Bank Complaint Alerts
+
+Thousands of people complain to the US government about their bank every week. If one bank suddenly gets twice as many complaints about the same problem, someone should know quickly. SIGNAL is an n8n workflow that collects new complaints each morning, compares every bank with its own recent past, and sends an email when complaints jump.
+
+A test on live data in December 2026 found two real spikes, at Synchrony and Barclays. When the text of the complaints is available, a free AI model also reads them and sorts them by problem and urgency. The government stopped publishing that text in August 2026, so the example below replays real complaints from July 2026.
+
+![Alert email from SIGNAL](project7-complaint-alerts/docs/alert-email.png)
+
+**Built with:** n8n, PostgreSQL, SQL, REST API, Ollama (local AI), Docker. [More about SIGNAL](project7-complaint-alerts/README.md)
 
 ## Author
 
