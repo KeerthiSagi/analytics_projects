@@ -1,16 +1,42 @@
 # RESOLVE: IT Service Desk SLA Analysis
 
-![SQL: DuckDB](https://img.shields.io/badge/SQL-DuckDB-FFF000?logo=duckdb&logoColor=black) ![Python: 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) ![tests: 33](https://img.shields.io/badge/tests-33-2EA44F)
-
 [![Open RESOLVE in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_red.svg)](https://analyticsprojects-nlwptkoeynwqdpyh2yxmid.streamlit.app/)
 
 **Live app:** https://analyticsprojects-nlwptkoeynwqdpyh2yxmid.streamlit.app/
 
-A SQL analysis of a real ServiceNow incident log, with a Streamlit dashboard. It looks at ticket volume, resolution time and missed SLAs, and asks why so many tickets miss.
+## What this project is about
 
-![RESOLVE overview page: 24,644 incidents and 36.6% missed SLA, with weekly trends](docs/overview.png)
+IT support teams promise to deal with each ticket within a set time, called an SLA. In this company's data, more than a third of tickets missed that promise. RESOLVE looks at 24,644 real support tickets to find out why.
 
-## Main findings
+The main reason appears to be how time is counted, not only slow support. The clock seems to keep running until a ticket is closed, and most tickets sit for five days after the problem is fixed. About half of the missed Moderate and Low priority tickets were actually fixed in time, using time limits I estimated from the data.
+
+![RESOLVE dashboard](docs/overview.png)
+
+## Key findings
+
+- **36.6% of tickets missed their SLA.**
+- **86% of resolved tickets closed five days after the fix**, which looks like an automatic rule.
+- **Passing tickets around goes with misses:** 22% missed when never reassigned, 86% when reassigned five or more times.
+- **Recommendation:** check how the SLA clock is set up before spending money on faster support.
+
+## Built with
+
+SQL, DuckDB, Python, Streamlit, Plotly
+
+## Run it yourself
+
+Python 3.10 or later:
+
+```bash
+cd project4-service-desk-sla
+pip install -r requirements.txt
+streamlit run app_service_desk.py
+```
+
+<details>
+<summary><b>Technical details: method, data, tests and limits</b></summary>
+
+### Main findings
 
 24,644 incidents opened from 29 February to 31 May 2016. **36.6% missed their SLA.**
 
@@ -24,7 +50,7 @@ A SQL analysis of a real ServiceNow incident log, with a Streamlit dashboard. It
 
 **What I would recommend:** confirm how the SLA clock is configured. If it does run to closure, stop it at resolution before spending money on faster support. Then look at tickets waiting for user information, which take 30% of open time.
 
-## The dashboard
+### The dashboard
 
 | Page | What it shows |
 |---|---|
@@ -36,7 +62,7 @@ A SQL analysis of a real ServiceNow incident log, with a Streamlit dashboard. It
 
 Every chart has the SQL behind it in an expander.
 
-## SQL
+### SQL
 
 The analysis is in [`sql/`](sql/) and runs in DuckDB, so there is no database server to set up. Python only runs the queries and draws the charts.
 
@@ -47,7 +73,7 @@ The analysis is in [`sql/`](sql/) and runs in DuckDB, so there is no database se
 | `sla_clock.sql` | Cross join against candidate cut-offs to test which clock fits |
 | `groups.sql` | CTE baseline and join to compare actual with expected misses |
 
-## How it works
+### How it works
 
 ```
 event log (CSV) -> DuckDB tables built by sql/ -> one query per chart -> dashboard
@@ -63,17 +89,7 @@ event log (CSV) -> DuckDB tables built by sql/ -> one query per chart -> dashboa
 | `data/` | The event log, compressed |
 | `tests/` | Automated tests |
 
-## Run locally
-
-Python 3.10 or later:
-
-```bash
-cd project4-service-desk-sla
-pip install -r requirements.txt
-streamlit run app_service_desk.py
-```
-
-## Tests
+### Tests
 
 ```bash
 pip install -r requirements-dev.txt
@@ -82,7 +98,7 @@ pytest
 
 The 33 tests check the SQL against a hand-worked example and against pandas, and run every page with several filters.
 
-## Limits
+### Limits
 
 - One company, about three months in 2016.
 - About 28% of ticket numbers in the period do not appear in the log, so true volume was probably higher.
@@ -91,12 +107,14 @@ The 33 tests check the SQL against a hand-worked example and against pandas, and
 - 1,546 incidents have no resolved time and are left out of resolution-time figures.
 - The reassignment result is an association. Harder tickets also get passed around more.
 
-## Data
+### Data
 
 Amaral, C., Fantinato, M., & Peres, S. (2018). *Incident management process enriched event log* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C57S4H. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The copy in `data/` came from a public GitHub mirror, matches the event and incident counts UCI publishes, and was only compressed here.
+
+</details>
 
 ## Author
 
 **Keerthi Varma Sagi**, Data Analyst: [LinkedIn](https://www.linkedin.com/in/keerthisagi) | [GitHub](https://github.com/KeerthiSagi)
 
-Part of [Analytics Projects](../README.md). See also [RETURN](../project5-hospital-readmissions) (healthcare) and [VERDICT](../project6-ab-test-analyzer) (product and gaming).
+See my [other projects](../README.md).

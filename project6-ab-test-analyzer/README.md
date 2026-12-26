@@ -1,18 +1,42 @@
 # VERDICT: Game A/B Test Analyzer
 
-![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white) ![Python: 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) ![tests: 32](https://img.shields.io/badge/tests-32-2EA44F)
-
 [![Open VERDICT in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_red.svg)](https://analyticsprojects-kcnwhxdmhqor3gyxtjdtmm.streamlit.app/)
 
 **Live app:** https://analyticsprojects-kcnwhxdmhqor3gyxtjdtmm.streamlit.app/
 
-A Streamlit app that takes a real mobile game experiment from raw data to a clear decision: ship the change or don't.
+## What this project is about
 
-## The question
+Cookie Cats is a mobile puzzle game that stops players at a "gate", where they wait or pay to go on. The makers tested moving the first gate from level 30 to level 40 to see if more players would keep playing. VERDICT takes the results for 90,189 real players and turns them into a clear decision.
 
-Cookie Cats is a mobile puzzle game. At certain levels, a gate makes players wait or pay before they can go on. The game team tested moving the first gate from level 30 to level 40. Would more players keep playing?
+The answer is **don't ship the change**. Fewer players came back after 7 days with the later gate (18.2%, against 19.0%). The two test groups were not split evenly, so the harm is likely but not proven, and the app recommends finding the cause and testing again.
 
-## The answer
+![VERDICT dashboard](docs/decision.png)
+
+## Key findings
+
+- **No measure showed a gain** from moving the gate to level 40.
+- **The groups were uneven:** the level 40 group had 789 more players, which a fair split would produce about 0.9% of the time.
+- **Among players who could reach a gate**, the drop is not statistically significant.
+- **Recommendation:** keep the gate at level 30, find out why the split was uneven, and repeat the test.
+
+## Built with
+
+Python, SciPy, A/B testing, Bayesian statistics, Streamlit, Plotly
+
+## Run it yourself
+
+Python 3.10 or later:
+
+```bash
+cd project6-ab-test-analyzer
+pip install -r requirements.txt
+streamlit run app_ab_test.py
+```
+
+<details>
+<summary><b>Technical details: method, data, tests and limits</b></summary>
+
+### The answer
 
 **Don't ship. Keep the gate at level 30.**
 
@@ -29,20 +53,18 @@ No estimate shows a gain from moving the gate. How harmful the move would be is 
 
 The decision still holds, because a change should show a gain before it ships. The app recommends finding the cause of the uneven split and repeating the test.
 
-![VERDICT decision page: do not ship, keep the gate at level 30](docs/decision.png)
-
-## What the app shows
+### What the app shows
 
 - **Decision:** the recommendation, the evidence behind it and a memo to download
 - **Results:** day-1 and day-7 retention, and a breakdown of where the drop comes from
 - **Can we trust the test?** Checks on the split between groups, extreme values and the limits of the data
 - **Plan the next test:** a calculator for sample size and test length
 
-## Methods
+### Methods
 
 Two-proportion z-tests and confidence intervals, a sample ratio mismatch test, Holm correction for two measures, Bayesian estimates, a stress test for the uneven groups, midpoint decomposition and power analysis. Details and assumptions are in [docs/TECHNICAL_DOCUMENTATION.md](docs/TECHNICAL_DOCUMENTATION.md).
 
-## How it works
+### How it works
 
 | Path | Purpose |
 |---|---|
@@ -52,23 +74,13 @@ Two-proportion z-tests and confidence intervals, a sample ratio mismatch test, H
 | `ui/` | Charts, colours and sidebar settings |
 | `tests/` | Automated tests |
 
-## Dataset
+### Dataset
 
 `data/cookie_cats.csv` is real data, with no synthetic rows. It has 90,189 players who installed the game during the test, with their group, rounds played in the first 14 days, and whether they came back 1 day and 7 days after installing.
 
 The game was developed by Tactile Entertainment. The dataset became widely known through DataCamp's project "Mobile Games A/B Testing with Cookie Cats" and is [also on Kaggle](https://www.kaggle.com/datasets/yufengsui/mobile-games-ab-testing). No license was found with it.
 
-## Run locally
-
-Python 3.10 or later:
-
-```bash
-cd project6-ab-test-analyzer
-pip install -r requirements.txt
-streamlit run app_ab_test.py
-```
-
-## Tests
+### Tests
 
 ```bash
 pip install -r requirements-dev.txt
@@ -77,15 +89,17 @@ pytest
 
 The 32 tests cover hand-worked examples, comparisons with statsmodels, a simulation of the sample size formula, the decision rule, data validation and every page of the app.
 
-## Limits
+### Limits
 
 - No purchase data, so the effect on revenue is unknown.
 - The data has rounds played, not levels reached, so who met a gate is inferred.
 - The cause of the uneven split cannot be found from this file.
 - The decision rule was written for this project after the data was public, not registered before the test.
 
+</details>
+
 ## Author
 
 **Keerthi Varma Sagi**, Data Analyst: [LinkedIn](https://www.linkedin.com/in/keerthisagi) | [GitHub](https://github.com/KeerthiSagi)
 
-Part of [Analytics Projects](../README.md). See also [RESOLVE](../project4-service-desk-sla) (IT service desk) and [RETURN](../project5-hospital-readmissions) (healthcare).
+See my [other projects](../README.md).

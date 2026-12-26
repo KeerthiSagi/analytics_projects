@@ -1,14 +1,12 @@
 # Analytics Projects
 
-![Python: 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white) ![SQL: PostgreSQL and DuckDB](https://img.shields.io/badge/SQL-PostgreSQL%20and%20DuckDB-4169E1) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) ![tests: 87](https://img.shields.io/badge/tests-87-2EA44F)
+Three data analytics projects, each using real public data to answer a practical question. Each one has a live dashboard you can open in your browser.
 
-Three data analytics projects in IT operations, healthcare and gaming. Each one starts from real public data, answers a business question, and presents the result in an interactive Streamlit dashboard.
-
-| Project | Domain | Question | Live app |
-|---|---|---|---|
-| [**RESOLVE**](project4-service-desk-sla) | IT operations | Why do support tickets miss their SLA? | [Open RESOLVE](https://analyticsprojects-nlwptkoeynwqdpyh2yxmid.streamlit.app/) |
-| [**RETURN**](project5-hospital-readmissions) | Healthcare | Where are hospital readmissions higher than expected? | [Open RETURN](https://analyticsprojects-mxuaohnpmjfs5cc7wkdm9t.streamlit.app/) |
-| [**VERDICT**](project6-ab-test-analyzer) | Product and gaming | Should a mobile game move its gate from level 30 to level 40? | [Open VERDICT](https://analyticsprojects-kcnwhxdmhqor3gyxtjdtmm.streamlit.app/) |
+| Project | In one line | Live app |
+|---|---|---|
+| [**RESOLVE**](project4-service-desk-sla) | Why an IT help desk misses its deadlines | [Open](https://analyticsprojects-nlwptkoeynwqdpyh2yxmid.streamlit.app/) |
+| [**RETURN**](project5-hospital-readmissions) | Where US hospital patients return more often than expected | [Open](https://analyticsprojects-mxuaohnpmjfs5cc7wkdm9t.streamlit.app/) |
+| [**VERDICT**](project6-ab-test-analyzer) | Whether a mobile game should ship a change it tested | [Open](https://analyticsprojects-kcnwhxdmhqor3gyxtjdtmm.streamlit.app/) |
 
 ## RESOLVE: IT Service Desk SLA Analysis
 
@@ -16,13 +14,13 @@ Three data analytics projects in IT operations, healthcare and gaming. Each one 
 
 **Live app:** https://analyticsprojects-nlwptkoeynwqdpyh2yxmid.streamlit.app/
 
-![RESOLVE overview page](project4-service-desk-sla/docs/overview.png)
+IT support teams promise to deal with each ticket within a set time, called an SLA. In this company's data, more than a third of tickets missed that promise. RESOLVE looks at 24,644 real support tickets to find out why.
 
-- **36.6% of 24,644 tickets missed their SLA.** The clock appears to run until a ticket is closed, not until it is fixed.
-- **About half of the Moderate and Low misses were fixed in time**, using cut-offs inferred from the data.
-- **Recommendation:** confirm how the SLA clock is configured before spending money on faster support.
+The main reason appears to be how time is counted, not only slow support. The clock seems to keep running until a ticket is closed, and most tickets sit for five days after the problem is fixed. About half of the missed Moderate and Low priority tickets were actually fixed in time, using time limits I estimated from the data.
 
-**Tools:** SQL (window functions, CTEs), DuckDB, Python, Streamlit, Plotly. [Read more](project4-service-desk-sla/README.md)
+![RESOLVE dashboard](project4-service-desk-sla/docs/overview.png)
+
+**Built with:** SQL, DuckDB, Python, Streamlit, Plotly. [More about RESOLVE](project4-service-desk-sla/README.md)
 
 ## RETURN: Hospital Readmissions Analysis
 
@@ -30,13 +28,13 @@ Three data analytics projects in IT operations, healthcare and gaming. Each one 
 
 **Live app:** https://analyticsprojects-mxuaohnpmjfs5cc7wkdm9t.streamlit.app/
 
-![RETURN overview page](project5-hospital-readmissions/docs/overview.png)
+When patients go back to hospital within 30 days of leaving, it is hard on them and can cost the hospital Medicare payments. RETURN uses public Medicare data on 3,055 US hospitals to show where this happens more often than expected, and for which conditions.
 
-- **Heart failure and pneumonia make up 77%** of readmissions above what Medicare expects.
-- **The gap is concentrated:** among hospitals with readmissions above expected, the top 10% account for 48% of them.
-- **Output:** a filterable priority list of the hospital and condition pairs with the largest gaps.
+Two conditions, heart failure and pneumonia, make up 77% of the readmissions above what Medicare expects. The dashboard compares states and hospital types, looks up any single hospital, and lists where the gaps are largest.
 
-**Tools:** PostgreSQL (star schema, views, quality checks), SQL, Python, Streamlit, Plotly. [Read more](project5-hospital-readmissions/README.md)
+![RETURN dashboard](project5-hospital-readmissions/docs/overview.png)
+
+**Built with:** PostgreSQL, SQL, Python, Streamlit, Plotly. [More about RETURN](project5-hospital-readmissions/README.md)
 
 ## VERDICT: Game A/B Test Analyzer
 
@@ -44,38 +42,13 @@ Three data analytics projects in IT operations, healthcare and gaming. Each one 
 
 **Live app:** https://analyticsprojects-kcnwhxdmhqor3gyxtjdtmm.streamlit.app/
 
-![VERDICT decision page](project6-ab-test-analyzer/docs/decision.png)
+Cookie Cats is a mobile puzzle game that stops players at a "gate", where they wait or pay to go on. The makers tested moving the first gate from level 30 to level 40 to see if more players would keep playing. VERDICT takes the results for 90,189 real players and turns them into a clear decision.
 
-- **Don't ship the change.** Day-7 retention was 18.2% with the gate at level 40 and 19.0% at level 30, across 90,189 players.
-- **The test groups were uneven**, so the harm is likely, not proven.
-- **Recommendation:** find the cause of the uneven split and repeat the test.
+The answer is **don't ship the change**. Fewer players came back after 7 days with the later gate (18.2%, against 19.0%). The two test groups were not split evenly, so the harm is likely but not proven, and the app recommends finding the cause and testing again.
 
-**Tools:** Python, SciPy, hypothesis testing, Bayesian estimates, power analysis, Streamlit, Plotly. [Read more](project6-ab-test-analyzer/README.md)
+![VERDICT dashboard](project6-ab-test-analyzer/docs/decision.png)
 
-## Run any project locally
-
-Python 3.10 or later:
-
-```bash
-git clone https://github.com/KeerthiSagi/analytics_projects.git
-cd analytics_projects/project4-service-desk-sla
-pip install -r requirements.txt
-streamlit run app_service_desk.py
-```
-
-| Project | Folder | App file |
-|---|---|---|
-| RESOLVE | `project4-service-desk-sla` | `app_service_desk.py` |
-| RETURN | `project5-hospital-readmissions` | `app_readmissions.py` |
-| VERDICT | `project6-ab-test-analyzer` | `app_ab_test.py` |
-
-## Data sources
-
-| Project | Source |
-|---|---|
-| RESOLVE | [UCI incident management event log](https://doi.org/10.24432/C57S4H), CC BY 4.0 |
-| RETURN | [CMS Hospital Readmissions Reduction Program](https://data.cms.gov/provider-data/dataset/9n3s-kdb3) and [Hospital General Information](https://data.cms.gov/provider-data/dataset/xubh-q36u) |
-| VERDICT | [Cookie Cats A/B test](https://www.kaggle.com/datasets/yufengsui/mobile-games-ab-testing); no license was found with it |
+**Built with:** Python, SciPy, A/B testing, Bayesian statistics, Streamlit, Plotly. [More about VERDICT](project6-ab-test-analyzer/README.md)
 
 ## Author
 
