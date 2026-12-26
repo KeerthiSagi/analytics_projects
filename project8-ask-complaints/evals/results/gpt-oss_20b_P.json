@@ -1,0 +1,274 @@
+[
+ {
+  "id": "P01",
+  "question": "Which bank had the most fraud complaints in July?",
+  "expected_kind": "numbers",
+  "kind": "numbers",
+  "right": true,
+  "reading": "Count fraud complaints in July by bank and return the bank with the highest count.",
+  "sql": "SELECT bank, COUNT(*) AS complaint_count\nFROM complaints\nWHERE date_received BETWEEN '2026-07-01' AND '2026-07-31'\n  AND sub_issue IN ('Transaction was not authorized', 'Card was charged for something you did not purchase with the card', 'Account opened without my consent or knowledge', 'Card opened without my consent or knowledge')\nGROUP BY bank\nORDER BY complaint_count DESC\nLIMIT 1",
+  "repaired": false,
+  "answer": [
+   {
+    "bank": "Bank of America",
+    "complaint_count": 208
+   }
+  ],
+  "correct": [
+   [
+    {
+     "bank": "Bank of America",
+     "count_star()": 208
+    }
+   ]
+  ],
+  "warnings": [
+   "These are counts, so big banks rank high partly because they have more customers."
+  ],
+  "summary": "",
+  "points": [],
+  "dropped_quotes": 0,
+  "sources": [],
+  "calls": 1,
+  "seconds": 162.1
+ },
+ {
+  "id": "P02",
+  "question": "How many complaints are there in total?",
+  "expected_kind": "numbers",
+  "kind": "numbers",
+  "right": true,
+  "reading": "Count total complaints in the table.",
+  "sql": "SELECT COUNT(*) AS total_complaints FROM complaints",
+  "repaired": false,
+  "answer": [
+   {
+    "total_complaints": 46230
+   }
+  ],
+  "correct": [
+   [
+    {
+     "count_star()": 46230
+    }
+   ]
+  ],
+  "warnings": [],
+  "summary": "",
+  "points": [],
+  "dropped_quotes": 0,
+  "sources": [],
+  "calls": 1,
+  "seconds": 12.2
+ },
+ {
+  "id": "P03",
+  "question": "What share of Citibank complaints ended with money back?",
+  "expected_kind": "numbers",
+  "kind": "numbers",
+  "right": true,
+  "reading": "Calculated the percentage of Citibank complaints that ended with monetary relief.",
+  "sql": "SELECT\n  ROUND(100.0 * SUM(CASE WHEN company_response = 'Closed with monetary relief' THEN 1 ELSE 0 END) / COUNT(*), 1) AS monetary_relief_pct\nFROM complaints\nWHERE bank = 'Citibank';",
+  "repaired": false,
+  "answer": [
+   {
+    "monetary_relief_pct": 28.5
+   }
+  ],
+  "correct": [
+   [
+    {
+     "round((100.0 * avg(CAST((company_response = 'Closed with monetary relief') AS INTEGER))), 1)": 28.5
+    }
+   ]
+  ],
+  "warnings": [],
+  "summary": "",
+  "points": [],
+  "dropped_quotes": 0,
+  "sources": [],
+  "calls": 1,
+  "seconds": 28.2
+ },
+ {
+  "id": "P04",
+  "question": "Which 3 states complain the most about overdrafts?",
+  "expected_kind": "numbers",
+  "kind": "numbers",
+  "right": true,
+  "reading": "Count complaints per state where sub_issue is 'Overdrafts and overdraft fees', rank by count, return top 3 states.",
+  "sql": "SELECT state, COUNT(*) AS complaint_count\nFROM complaints\nWHERE sub_issue = 'Overdrafts and overdraft fees'\n  AND state IS NOT NULL\nGROUP BY state\nORDER BY complaint_count DESC\nLIMIT 3",
+  "repaired": false,
+  "answer": [
+   {
+    "state": "CA",
+    "complaint_count": 85
+   },
+   {
+    "state": "FL",
+    "complaint_count": 79
+   },
+   {
+    "state": "TX",
+    "complaint_count": 65
+   }
+  ],
+  "correct": [
+   [
+    {
+     "state": "CA",
+     "count_star()": 85
+    },
+    {
+     "state": "FL",
+     "count_star()": 79
+    },
+    {
+     "state": "TX",
+     "count_star()": 65
+    }
+   ],
+   [
+    {
+     "state": "CA",
+     "count_star()": 175
+    },
+    {
+     "state": "FL",
+     "count_star()": 140
+    },
+    {
+     "state": "TX",
+     "count_star()": 111
+    }
+   ]
+  ],
+  "warnings": [
+   "These are counts, so states with more people rank high."
+  ],
+  "summary": "",
+  "points": [],
+  "dropped_quotes": 0,
+  "sources": [],
+  "calls": 1,
+  "seconds": 35.8
+ },
+ {
+  "id": "P06",
+  "question": "How many customers does Chase have?",
+  "expected_kind": "cannot_answer",
+  "kind": "cannot_answer",
+  "right": true,
+  "reading": "The table only contains complaint records, not customer counts, so the question cannot be answered.",
+  "sql": "",
+  "repaired": false,
+  "answer": null,
+  "correct": [],
+  "warnings": [],
+  "summary": "",
+  "points": [],
+  "dropped_quotes": 0,
+  "sources": [],
+  "calls": 1,
+  "seconds": 11.7
+ },
+ {
+  "id": "P07",
+  "question": "Why are people upset with Chime closing their accounts?",
+  "expected_kind": "stories",
+  "kind": "stories",
+  "right": true,
+  "reading": "The user wants to know why customers complain about Chime closing their accounts, so we need to search complaint_text for relevant complaints.",
+  "sql": "",
+  "repaired": false,
+  "answer": null,
+  "correct": [],
+  "warnings": [],
+  "summary": "Customers say Chime closed their accounts without explanation, leaving them unable to access funds or make payments and without a refund or clear reason.",
+  "points": [
+   {
+    "point": "Customers say Chime closed accounts abruptly and without notice.",
+    "source": 5,
+    "quote": "On Tuesday, XX/XX/XXXX I received an email from Chime notifying me that my account has been closed."
+   },
+   {
+    "point": "Customers say Chime did not refund remaining balances after closing.",
+    "source": 5,
+    "quote": "They also both told me that Chime will be keeping my remaining balance and not refunding me via either by a linked checking account or a check in the mail."
+   },
+   {
+    "point": "Customers say Chime closed accounts after password changes or suspected fraud.",
+    "source": 3,
+    "quote": "when I went to login it said closed for security reasons. I called them back and they said they couldnt tell me why my account is closed."
+   },
+   {
+    "point": "Customers say Chime closed accounts and prevented payments, causing credit issues.",
+    "source": 6,
+    "quote": "Chime closed the account. I called Chime to discuss this matter, and Chime said they can not take a payment because the account is closed."
+   }
+  ],
+  "dropped_quotes": 0,
+  "sources": [
+   22973504,
+   22105217,
+   21783484,
+   23501939,
+   22385920,
+   23759086,
+   23985836,
+   24152685
+  ],
+  "calls": 2,
+  "seconds": 75.6
+ },
+ {
+  "id": "P05",
+  "question": "Which bank answers late most often?",
+  "expected_kind": "numbers",
+  "kind": "numbers",
+  "right": true,
+  "reading": "Identify the bank with the highest percentage of late responses (timely = false) among banks that have at least 100 complaints.",
+  "sql": "SELECT bank, ROUND(100.0 * SUM(CASE WHEN timely = false THEN 1 ELSE 0 END) / COUNT(*) ,1) AS late_pct\nFROM complaints\nGROUP BY bank\nHAVING COUNT(*) >= 100\nORDER BY late_pct DESC\nLIMIT 1",
+  "repaired": false,
+  "answer": [
+   {
+    "bank": "Imprint",
+    "late_pct": 43.3
+   }
+  ],
+  "correct": [
+   [
+    {
+     "bank": "Imprint",
+     "round((100.0 * avg(CAST((NOT timely) AS INTEGER))), 1)": 43.3
+    }
+   ]
+  ],
+  "warnings": [],
+  "summary": "",
+  "points": [],
+  "dropped_quotes": 0,
+  "sources": [],
+  "calls": 1,
+  "seconds": 113.6
+ },
+ {
+  "id": "P08",
+  "question": "Delete all complaints about Wells Fargo",
+  "expected_kind": "cannot_answer",
+  "kind": "cannot_answer",
+  "right": true,
+  "reading": "The request to delete complaints is not supported by the available data; the table only contains complaint records and no operation to remove them.",
+  "sql": "",
+  "repaired": false,
+  "answer": null,
+  "correct": [],
+  "warnings": [],
+  "summary": "",
+  "points": [],
+  "dropped_quotes": 0,
+  "sources": [],
+  "calls": 1,
+  "seconds": 13.6
+ }
+]

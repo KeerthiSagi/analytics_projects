@@ -1,0 +1,62 @@
+[
+ {
+  "search": "charged several overdraft fees",
+  "matches": 7,
+  "of": 8,
+  "by_chance": 0.2
+ },
+ {
+  "search": "application denied for a new credit card",
+  "matches": 5,
+  "of": 8,
+  "by_chance": 0.4
+ },
+ {
+  "search": "did not receive the promised sign-up bonus",
+  "matches": 4,
+  "of": 8,
+  "by_chance": 0.5
+ },
+ {
+  "search": "bank closed my account without explanation",
+  "matches": 6,
+  "of": 8,
+  "by_chance": 0.9
+ },
+ {
+  "search": "card declined at the store",
+  "matches": 4,
+  "of": 8,
+  "by_chance": 2.5
+ },
+ {
+  "search": "merchant refused refund and the dispute was denied",
+  "matches": 3,
+  "of": 8,
+  "by_chance": 1.3
+ },
+ {
+  "search": "late fee and interest charged after paying in full",
+  "matches": 8,
+  "of": 8,
+  "by_chance": 0.7
+ },
+ {
+  "search": "financial hardship payment plan refused",
+  "matches": 5,
+  "of": 8,
+  "by_chance": 0.0
+ },
+ {
+  "search": "charge-off reported wrongly on my credit report",
+  "matches": 4,
+  "of": 8,
+  "by_chance": 0.2
+ },
+ {
+  "search": "money taken by a scammer without my permission",
+  "matches": 3,
+  "of": 8,
+  "by_chance": 0.7
+ }
+]

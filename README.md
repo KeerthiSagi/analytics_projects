@@ -1,6 +1,6 @@
 # Analytics Projects
 
-Four data projects, each using real public data to solve a practical problem. Three have a live dashboard you can open in your browser. The fourth is an automated workflow that runs on your own computer.
+Five data projects, each using real public data to solve a practical problem. Three have a live dashboard you can open in your browser. SIGNAL is an automated workflow that runs on your own computer, and PROOF is an AI app that answers questions about data.
 
 | Project | In one line | Live app |
 |---|---|---|
@@ -8,6 +8,7 @@ Four data projects, each using real public data to solve a practical problem. Th
 | [**RETURN**](project5-hospital-readmissions) | Where US hospital patients return more often than expected | [Open](https://analyticsprojects-mxuaohnpmjfs5cc7wkdm9t.streamlit.app/) |
 | [**VERDICT**](project6-ab-test-analyzer) | Whether a mobile game should ship a change it tested | [Open](https://analyticsprojects-kcnwhxdmhqor3gyxtjdtmm.streamlit.app/) |
 | [**SIGNAL**](project7-complaint-alerts) | Emails an alert when complaints about a bank suddenly jump | [Screenshots](project7-complaint-alerts/README.md) |
+| [**PROOF**](project8-ask-complaints) | Answers plain-English questions about bank complaints with AI, and shows how often it is right | [Screenshots](project8-ask-complaints/README.md) |
 
 ## RESOLVE: IT Service Desk SLA Analysis
 
@@ -60,6 +61,16 @@ A test on live data in December 2026 found two real spikes, at Synchrony and Bar
 ![Alert email from SIGNAL](project7-complaint-alerts/docs/alert-email.png)
 
 **Built with:** n8n, PostgreSQL, SQL, REST API, Ollama (local AI), Docker. [More about SIGNAL](project7-complaint-alerts/README.md)
+
+## PROOF: Ask the Complaints Data
+
+Type a question such as "Which bank had the most fraud complaints in July?" and AI writes the SQL to answer it from 46,230 real bank complaints. The app always shows the SQL, so anyone can check the answer. For "why" questions, it finds matching complaints and quotes them.
+
+AI can give a wrong number that looks right, so I tested the app on 44 questions with known answers. It got 40 right, and the app shows every mistake it made. In one, it named the bank with the most refunds by count when the question asked for the highest rate.
+
+![Asking PROOF a question](project8-ask-complaints/docs/ask.png)
+
+**Built with:** Python, SQL, DuckDB, LLM (gpt-oss-20b), text-to-SQL, RAG, Streamlit. [More about PROOF](project8-ask-complaints/README.md)
 
 ## Author
 

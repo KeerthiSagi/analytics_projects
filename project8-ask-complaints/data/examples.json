@@ -1,0 +1,122 @@
+[
+ {
+  "question": "Which 10 banks had the most fraud complaints?",
+  "kind": "numbers",
+  "reading": "Count fraud complaints per bank and return top 10 banks.",
+  "sql": "SELECT bank, COUNT(*) AS complaint_count\nFROM complaints\nWHERE sub_issue IN ('Transaction was not authorized', 'Card was charged for something you did not purchase with the card', 'Account opened without my consent or knowledge', 'Card opened without my consent or knowledge')\nGROUP BY bank\nORDER BY complaint_count DESC\nLIMIT 10",
+  "summary": "",
+  "points": [],
+  "dropped_quotes": 0,
+  "sources": []
+ },
+ {
+  "question": "How many complaints came in each week?",
+  "kind": "numbers",
+  "reading": "Count complaints per calendar week based on date_received.",
+  "sql": "SELECT date_trunc('week', date_received) AS week_start, COUNT(*) AS complaint_count FROM complaints GROUP BY week_start ORDER BY week_start",
+  "summary": "",
+  "points": [],
+  "dropped_quotes": 0,
+  "sources": []
+ },
+ {
+  "question": "Which banks give customers money back most often?",
+  "kind": "numbers",
+  "reading": "Count the proportion of complaints that resulted in monetary relief for each bank, then rank banks by that share (only banks with at least 100 complaints).",
+  "sql": "SELECT bank,\n       ROUND(100.0 * SUM(CASE WHEN company_response = 'Closed with monetary relief' THEN 1 ELSE 0 END) / COUNT(*) ,1) AS monetary_relief_pct\nFROM complaints\nGROUP BY bank\nHAVING COUNT(*) >= 100\nORDER BY monetary_relief_pct DESC\nLIMIT 10",
+  "summary": "",
+  "points": [],
+  "dropped_quotes": 0,
+  "sources": []
+ },
+ {
+  "question": "Why are people upset with Chime closing their accounts?",
+  "kind": "stories",
+  "reading": "The user wants to know why customers are upset with Chime for closing their accounts, so we will search complaint_text for relevant complaints about Chime account closures.",
+  "sql": "",
+  "summary": "Customers are upset because Chime closed their accounts abruptly, often without explanation or notice, and then withheld or failed to return the remaining balances. They also complain that the bank refuses to provide closing statements or refund the funds, leaving them unable to access their money or resolve disputes.",
+  "points": [
+   {
+    "point": "Accounts were closed without prior notice or explanation, leaving customers with balances that were not refunded.",
+    "source": 1,
+    "quote": "They closed it without any explanation on my account activity or without prior notice / warning."
+   },
+   {
+    "point": "Chime allegedly keeps the remaining balance instead of refunding it via a linked account or check.",
+    "source": 1,
+    "quote": "They also both told me that Chime will be keeping my remaining balance and not refunding me via either by a linked checking account or a check in the mail."
+   },
+   {
+    "point": "Customers claim Chime moved funds into another account and then closed the original, withholding money that was legally protected.",
+    "source": 8,
+    "quote": "Chime moved my funds into a XXXX XXXX account and then closed my account, keeping the money."
+   },
+   {
+    "point": "Customers report that Chime refuses to provide a closing balance statement or refund, even after providing required documentation.",
+    "source": 5,
+    "quote": "When I ask for follow up I hear nothing back from Chime other than directions to call their Chime Member Services department."
+   }
+  ],
+  "dropped_quotes": 0,
+  "sources": [
+   22385920,
+   23759086,
+   23985836,
+   24152685,
+   23676697,
+   22706633,
+   23662227,
+   23805032
+  ]
+ },
+ {
+  "question": "What do people say happened when their card was declined?",
+  "kind": "stories",
+  "reading": "The user wants to know what customers describe in their own words when their card was declined.",
+  "sql": "",
+  "summary": "Customers say their cards were declined because the banks flagged them for fraud or identity verification, or because the card had not yet been activated or was blocked after a replacement.",
+  "points": [
+   {
+    "point": "Fraud or identity verification caused the decline",
+    "source": 1,
+    "quote": "I was told I failed the companys identity verification because my answers to the security questions were incorrect."
+   },
+   {
+    "point": "Automated fraud alerts kept the card declined",
+    "source": 2,
+    "quote": "my card has been declined repeatedly due to automated fraud alerts despite the following"
+   },
+   {
+    "point": "Card not activated led to a decline",
+    "source": 5,
+    "quote": "the transaction had been declined because my new credit card had not yet been activated."
+   },
+   {
+    "point": "Large purchases were declined and limits were reduced",
+    "source": 7,
+    "quote": "transactions have been declined, delayed, or subjected to excessive monitoring, preventing me from completing purchases"
+   }
+  ],
+  "dropped_quotes": 0,
+  "sources": [
+   23891319,
+   23293060,
+   24000868,
+   22232713,
+   23035176,
+   23429339,
+   23561230,
+   23071222
+  ]
+ },
+ {
+  "question": "How many customers does Chase have?",
+  "kind": "cannot_answer",
+  "reading": "The table only contains complaint records, not customer counts, so the question cannot be answered.",
+  "sql": "",
+  "summary": "",
+  "points": [],
+  "dropped_quotes": 0,
+  "sources": []
+ }
+]
