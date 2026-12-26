@@ -1,0 +1,16 @@
+condition_a,condition_b,id_a,id_b,hospitals_with_both,correlation
+Heart attack,Heart failure,1,2,1736,0.338
+Heart attack,Pneumonia,1,3,1727,0.290
+Heart attack,COPD,1,4,1679,0.198
+Heart attack,Heart bypass surgery,1,5,878,0.321
+Heart attack,Hip/knee replacement,1,6,1107,0.123
+Heart failure,Pneumonia,2,3,2595,0.371
+Heart failure,COPD,2,4,2301,0.318
+Heart failure,Heart bypass surgery,2,5,878,0.183
+Heart failure,Hip/knee replacement,2,6,1350,0.139
+Pneumonia,COPD,3,4,2319,0.287
+Pneumonia,Heart bypass surgery,3,5,872,0.156
+Pneumonia,Hip/knee replacement,3,6,1357,0.128
+COPD,Heart bypass surgery,4,5,862,0.099
+COPD,Hip/knee replacement,4,6,1296,0.152
+Heart bypass surgery,Hip/knee replacement,5,6,653,0.170

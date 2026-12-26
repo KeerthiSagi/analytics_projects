@@ -1,0 +1,5 @@
+# RESOLVE runtime dependencies (used by Streamlit Community Cloud and local runs).
+streamlit>=1.65.0,<2
+duckdb>=1.4.0,<3
+pandas>=2.2.0,<4
+plotly>=5.22.0

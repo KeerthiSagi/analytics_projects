@@ -1,0 +1,13 @@
+grouping,group_name,hospitals,mean_ratio,ci_low,ci_high,pct_above_expected,mean_ratio_vs_state
+CMS star rating,1 star,139,1.048027,1.0398,1.0563,89.9,0.039371
+CMS star rating,2 stars,523,1.024486,1.0209,1.0281,70.9,0.019245
+CMS star rating,3 stars,756,1.005994,1.0031,1.0089,54.6,0.003013
+CMS star rating,4 stars,690,0.985888,0.9828,0.9889,36.4,-0.014030
+CMS star rating,5 stars,261,0.967886,0.9627,0.9731,19.9,-0.031714
+Ownership,For-profit,435,1.016078,1.0118,1.0204,65.3,0.010039
+Ownership,Government,296,1.001584,0.9968,1.0064,52.4,-0.001160
+Ownership,Non-profit,1646,0.999106,0.9968,1.0014,47.3,-0.002525
+Region,Midwest,586,0.997913,0.9943,1.0015,45.7,0.000000
+Region,Northeast,396,1.011010,1.0057,1.0163,58.8,0.000000
+Region,South,965,1.006934,1.0042,1.0097,56.1,0.000000
+Region,West,445,0.991835,0.9873,0.9963,41.3,0.000000

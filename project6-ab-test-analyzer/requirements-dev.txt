@@ -1,0 +1,4 @@
+# Development and testing dependencies. Installs the runtime set as well.
+-r requirements.txt
+pytest>=8.0
+statsmodels>=0.14.0   # independent check of the statistics in the test suite

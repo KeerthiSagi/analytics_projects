@@ -1,0 +1,7 @@
+condition_id,condition_name,care_type,hospitals_scored,avg_predicted_rate,pct_above_expected,ratio_p10,ratio_median,ratio_p90,reported_discharges,reported_readmissions,readmissions_above_expected,pct_counts_hidden
+1,Heart attack,Medical,1736,13.42,49.7,0.9200,0.9995,1.0839,268260,36231,1130.35,28.6
+2,Heart failure,Medical,2621,19.38,48.9,0.9240,0.9983,1.0855,858817,169065,4856.10,11.6
+3,Pneumonia,Medical,2715,15.60,46.8,0.9247,0.9955,1.0877,811908,131428,4525.56,14.5
+4,COPD,Medical,2323,18.00,47.2,0.9486,0.9969,1.0596,224493,42934,1071.52,33.5
+5,Heart bypass surgery,Surgical,878,10.68,49.9,0.8847,1.0000,1.1169,65148,7153,340.95,58.7
+6,Hip/knee replacement,Surgical,1447,5.49,47.9,0.8281,0.9916,1.2047,107291,4998,320.81,82.5
